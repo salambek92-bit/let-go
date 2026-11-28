@@ -1,6 +1,6 @@
 import { createSim, step, release, vineAngle, difficulty } from './sim.js';
 import * as A from './art.js';
-import { boot, haptic, isNative, nativeShare, PUBLIC_URL, noteGameOver, adDue, showDueAd, isShowingAd } from './native.js';
+import { boot, haptic, isNative, nativeShare, PUBLIC_URL, noteGameOver, adDue, showDueAd, isShowingAd, isWaitingForDueAd } from './native.js';
 
 const cv = document.getElementById('c'); const c = cv.getContext('2d');
 const W = 390; let H = 844, k = 1, layers = null, ST = 0; // ST = top safe-area inset in game units
@@ -66,7 +66,7 @@ function tap(x, y) {
   if (state === 'play') {
     if (release(sim)) { beep('release'); haptic('release'); }
   } else if (state === 'paused') state = 'play';
-  else if (state === 'over' && dieT > 1.1) retry();
+  else if (state === 'over' && dieT > 1.1 && !isWaitingForDueAd()) retry();
   else if (state === 'handoff') { newRun(versus.seed); }
   else if (state === 'menu') startSolo();
 }
@@ -100,8 +100,9 @@ function update(dt) {
     dieT += dt;
     // sink toward the croc
     sim.p.y += 40 * dt; if (dieT > 0.9 && state === 'dying') toOver();
-    // interstitial: only on the game-over screen, before retry is possible (retry opens at dieT > 1.1)
-    if (state === 'over' && dieT > 0.7 && dieT < 1.1 && adDue()) showDueAd();
+    // interstitial: only on the game-over screen, never mid-swing. Keep trying after 0.7s
+    // for as long as an ad is due (do not limit this to a 0.4s window — a late fill would be skipped).
+    if (state === 'over' && dieT > 0.7 && adDue()) showDueAd();
   }
   // trail
   if (state === 'play' && sim.mode === 'fly') trail.push({ x: sim.p.x, y: sim.p.y + 30, t: time });
