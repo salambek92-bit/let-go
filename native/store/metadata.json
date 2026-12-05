@@ -35,7 +35,7 @@
     "unrestrictedWebAccess": false,
     "userGeneratedContent": false,
     "messagingAndChat": false,
-    "advertising": true,
+    "advertising": false,
     "parentalControls": false,
     "ageAssurance": false,
     "healthOrWellnessTopics": false,
@@ -55,5 +55,5 @@
       "6.5-4-gameover.png"
     ]
   },
-  "reviewNotes": "Swing Rage is a one-tap game: tap anywhere to let go of the vine; your hands grab the next vine automatically if they touch it. No login. The game runs fully offline (bundled HTML5 canvas, no remote content). Ads: one Google AdMob interstitial after every third game over, only on the game-over screen, never during play. Consent: Google UMP consent form (EEA) and Apple ATT prompt at first launch. No in-app purchases."
+  "reviewNotes": "Swing Rage is a one-tap game: tap anywhere to let go of the vine; your hands grab the next vine automatically if they touch it. No login. The game runs fully offline (bundled HTML5 canvas, no remote content). This build does not include ads, analytics or tracking. It does not use the App Tracking Transparency framework and does not request tracking permission. No in-app purchases."
 }

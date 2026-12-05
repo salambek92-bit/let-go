@@ -2,14 +2,13 @@
   "name": "let-go-ios",
   "version": "1.0.0",
   "private": true,
-  "description": "Swing Rage iOS app: Capacitor shell with the game bundled offline (www is copied from ../src). AdMob interstitial every 3rd game over.",
+  "description": "Swing Rage iOS app: Capacitor shell with the game bundled offline (www is copied from ../src). No ads or tracking.",
   "scripts": {
     "web": "node scripts/copy-web.mjs",
     "config": "node scripts/apply-config.mjs",
     "sync": "npm run web && npx cap sync ios && npm run config"
   },
   "dependencies": {
-    "@capacitor-community/admob": "8.4.2",
     "@capacitor/core": "^8.6.2",
     "@capacitor/filesystem": "^8.0.0",
     "@capacitor/haptics": "^8.0.2",
